@@ -10,15 +10,17 @@ package com.lumiscosity.rounded.compat;
             import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
             public class WilderwildCompat {
-                public static final AbstractBlock.Settings TREATED_BAOBAB_PLANKS =
+                public static final Block.Settings TREATED_BAOBAB_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
                 ;
+
             
-                public static final AbstractBlock.Settings TREATED_CYPRESS_PLANKS =
+                public static final Block.Settings TREATED_CYPRESS_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
                 ;
+
             
-                public static final AbstractBlock.Settings TREATED_PALM_PLANKS =
+                public static final Block.Settings TREATED_PALM_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
                 ;
 

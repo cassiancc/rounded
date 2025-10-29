@@ -10,52 +10,52 @@ package com.lumiscosity.rounded.compat;
             import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
             public class BetterendCompat {
-                public static final AbstractBlock.Settings TREATED_DRAGON_TREE_PLANKS =
+                public static final Block.Settings TREATED_DRAGON_TREE_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "dragon_tree_planks")))
                 ;
 
             
-                public static final AbstractBlock.Settings TREATED_END_LOTUS_PLANKS =
+                public static final Block.Settings TREATED_END_LOTUS_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "end_lotus_planks")))
                 ;
 
             
-                public static final AbstractBlock.Settings TREATED_HELIX_TREE_PLANKS =
+                public static final Block.Settings TREATED_HELIX_TREE_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "helix_tree_planks")))
                 ;
 
             
-                public static final AbstractBlock.Settings TREATED_JELLYSHROOM_PLANKS =
+                public static final Block.Settings TREATED_JELLYSHROOM_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "jellyshroom_planks")))
                 ;
 
             
-                public static final AbstractBlock.Settings TREATED_LACUGROVE_PLANKS =
+                public static final Block.Settings TREATED_LACUGROVE_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "lacugrove_planks")))
                 ;
 
             
-                public static final AbstractBlock.Settings TREATED_LUCERNIA_PLANKS =
+                public static final Block.Settings TREATED_LUCERNIA_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "lucernia_planks")))
                 ;
 
-
-                public static final AbstractBlock.Settings TREATED_MOSSY_GLOWSHROOM_PLANKS =
+            
+                public static final Block.Settings TREATED_MOSSY_GLOWSHROOM_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "mossy_glowshroom_planks")))
                 ;
 
             
-                public static final AbstractBlock.Settings TREATED_PYTHADENDRON_PLANKS =
+                public static final Block.Settings TREATED_PYTHADENDRON_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "pythadendron_planks")))
                 ;
 
             
-                public static final AbstractBlock.Settings TREATED_TENANEA_PLANKS =
+                public static final Block.Settings TREATED_TENANEA_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "tenanea_planks")))
                 ;
 
             
-                public static final AbstractBlock.Settings TREATED_UMBRELLA_TREE_PLANKS =
+                public static final Block.Settings TREATED_UMBRELLA_TREE_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "umbrella_tree_planks")))
                 ;
 

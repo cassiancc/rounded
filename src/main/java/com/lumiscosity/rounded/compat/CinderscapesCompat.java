@@ -10,12 +10,12 @@ package com.lumiscosity.rounded.compat;
             import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
             public class CinderscapesCompat {
-                public static final AbstractBlock.Settings TREATED_SCORCHED_PLANKS =
+                public static final Block.Settings TREATED_SCORCHED_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("cinderscapes", "scorched_planks")))
                 ;
 
             
-                public static final AbstractBlock.Settings TREATED_UMBRAL_PLANKS =
+                public static final Block.Settings TREATED_UMBRAL_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("cinderscapes", "umbral_planks")))
                 ;
 

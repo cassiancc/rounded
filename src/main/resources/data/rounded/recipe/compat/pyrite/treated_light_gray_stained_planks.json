@@ -3,12 +3,8 @@
   "category": "building",
   "group": "rounded:treated_planks",
   "key": {
-    "#": {
-      "item": "pyrite:light_gray_stained_planks"
-    },
-    "X": {
-      "item": "minecraft:honeycomb"
-    }
+    "#": "pyrite:light_gray_stained_planks",
+    "X": "minecraft:honeycomb"
   },
   "pattern": [
     "###",

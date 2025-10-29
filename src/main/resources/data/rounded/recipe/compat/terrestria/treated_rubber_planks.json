@@ -3,12 +3,8 @@
   "category": "building",
   "group": "rounded:treated_planks",
   "key": {
-    "#": {
-      "item": "terrestria:rubber_planks"
-    },
-    "X": {
-      "item": "minecraft:honeycomb"
-    }
+    "#": "terrestria:rubber_planks",
+    "X": "minecraft:honeycomb"
   },
   "pattern": [
     "###",

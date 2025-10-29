@@ -10,7 +10,7 @@ package com.lumiscosity.rounded.compat;
             import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
             public class TraverseCompat {
-                public static final AbstractBlock.Settings TREATED_FIR_PLANKS =
+                public static final Block.Settings TREATED_FIR_PLANKS =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
                 ;
 

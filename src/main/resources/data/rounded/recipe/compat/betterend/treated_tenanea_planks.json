@@ -3,12 +3,8 @@
   "category": "building",
   "group": "rounded:treated_planks",
   "key": {
-    "#": {
-      "item": "betterend:tenanea_planks"
-    },
-    "X": {
-      "item": "minecraft:honeycomb"
-    }
+    "#": "betterend:tenanea_planks",
+    "X": "minecraft:honeycomb"
   },
   "pattern": [
     "###",

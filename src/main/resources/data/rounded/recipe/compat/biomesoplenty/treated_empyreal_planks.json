@@ -3,12 +3,8 @@
   "category": "building",
   "group": "rounded:treated_planks",
   "key": {
-    "#": {
-      "item": "biomesoplenty:empyreal_planks"
-    },
-    "X": {
-      "item": "minecraft:honeycomb"
-    }
+    "#": "biomesoplenty:empyreal_planks",
+    "X": "minecraft:honeycomb"
   },
   "pattern": [
     "###",

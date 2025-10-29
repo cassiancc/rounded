@@ -3,12 +3,8 @@
   "category": "building",
   "group": "rounded:treated_planks",
   "key": {
-    "#": {
-      "item": "terrestria:willow_planks"
-    },
-    "X": {
-      "item": "minecraft:honeycomb"
-    }
+    "#": "terrestria:willow_planks",
+    "X": "minecraft:honeycomb"
   },
   "pattern": [
     "###",

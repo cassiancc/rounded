@@ -3,12 +3,8 @@
   "category": "building",
   "group": "rounded:treated_planks",
   "key": {
-    "#": {
-      "item": "biomesoplenty:palm_planks"
-    },
-    "X": {
-      "item": "minecraft:honeycomb"
-    }
+    "#": "biomesoplenty:palm_planks",
+    "X": "minecraft:honeycomb"
   },
   "pattern": [
     "###",
