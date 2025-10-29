@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "blocks",
-  "ingredient": {
-    "item": "minecraft:prismarine"
-  },
+  "ingredient":  "minecraft:prismarine",
   "result": {
     "id": "rounded:smooth_prismarine"
   },

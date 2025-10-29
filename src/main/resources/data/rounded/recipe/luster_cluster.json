@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "rounded:lustershroom_block"
-    },
-    "X": {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "#": "rounded:lustershroom_block",
+    "X": "minecraft:lapis_lazuli"
   },
   "pattern": [
     "X#X",

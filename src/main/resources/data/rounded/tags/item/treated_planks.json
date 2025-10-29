@@ -12,6 +12,7 @@
     "rounded:treated_bamboo_planks",
     "rounded:treated_crimson_planks",
     "rounded:treated_warped_planks",
+    "rounded:treated_pale_oak_planks",
     {
       "required": false,
       "id": "rounded:compat/treated_hevea_brasiliensis_planks"

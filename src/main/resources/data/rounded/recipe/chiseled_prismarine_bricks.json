@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "X": {
-      "item": "minecraft:prismarine_brick_slab"
-    }
+    "X": "minecraft:prismarine_brick_slab"
   },
   "pattern": [
     "X",

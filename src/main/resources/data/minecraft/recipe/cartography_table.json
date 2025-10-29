@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "rounded:treated_planks"
-    },
-    "@": {
-      "item": "minecraft:paper"
-    }
+    "#": "#rounded:treated_planks",
+    "@": "minecraft:paper"
   },
   "pattern": [
     "@@",

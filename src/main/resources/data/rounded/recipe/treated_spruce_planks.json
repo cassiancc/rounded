@@ -3,12 +3,8 @@
   "category": "building",
   "group": "rounded:treated_planks",
   "key": {
-    "#": {
-      "item": "minecraft:spruce_planks"
-    },
-    "X": {
-      "item": "minecraft:honeycomb"
-    }
+    "#": "minecraft:spruce_planks",
+    "X": "minecraft:honeycomb"
   },
   "pattern": [
     "###",

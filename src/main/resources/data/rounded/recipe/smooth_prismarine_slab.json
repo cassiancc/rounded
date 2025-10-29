@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "rounded:smooth_prismarine"
-    }
+    "#": "rounded:smooth_prismarine"
   },
   "pattern": [
     "###"

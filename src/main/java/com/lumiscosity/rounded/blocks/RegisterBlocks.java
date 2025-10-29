@@ -87,6 +87,9 @@ public class RegisterBlocks {
     public static final Block TREATED_WARPED_PLANKS = new Block(
                     AbstractBlock.Settings.create().registryKey(key("treated_warped_planks")).mapColor(MapColor.DARK_AQUA).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sounds(BlockSoundGroup.NETHER_WOOD)
             );
+    public static final Block TREATED_PALE_OAK_PLANKS = new TreatedPlank(
+            AbstractBlock.Settings.create().registryKey(key("treated_pale_oak_planks")).mapColor(MapColor.WHITE).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sounds(BlockSoundGroup.WOOD).burnable()
+    );
 
     // Lustershroom and related blocks
     public static final Block LUSTERSHROOM_PLANT = new LustershroomPlant(
@@ -199,6 +202,7 @@ public class RegisterBlocks {
         register_treated_plank("treated_bamboo_planks", TREATED_BAMBOO_PLANKS, "minecraft", "bamboo");
         register_treated_plank("treated_crimson_planks", TREATED_CRIMSON_PLANKS, "minecraft", "crimson");
         register_treated_plank("treated_warped_planks", TREATED_WARPED_PLANKS, "minecraft", "warped");
+        register_treated_plank("treated_pale_oak_planks", TREATED_PALE_OAK_PLANKS, "minecraft", "pale_oak");
 
         register_block("lustershroom", LUSTERSHROOM_PLANT);
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> {

@@ -3,12 +3,8 @@
   "category": "building",
   "group": "rounded:treated_planks",
   "key": {
-    "#": {
-      "item": "minecraft:acacia_planks"
-    },
-    "X": {
-      "item": "minecraft:honeycomb"
-    }
+    "#": "minecraft:acacia_planks",
+    "X": "minecraft:honeycomb"
   },
   "pattern": [
     "###",

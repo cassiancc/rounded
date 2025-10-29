@@ -3,12 +3,8 @@
   "category": "building",
   "group": "rounded:treated_planks",
   "key": {
-    "#": {
-      "item": "minecraft:bamboo_planks"
-    },
-    "X": {
-      "item": "minecraft:honeycomb"
-    }
+    "#": "minecraft:bamboo_planks",
+    "X": "minecraft:honeycomb"
   },
   "pattern": [
     "###",

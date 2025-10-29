@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "rounded:smooth_prismarine"
-  },
+  "ingredient": "rounded:smooth_prismarine",
   "result": {
     "count": 2,
     "id": "rounded:smooth_prismarine_slab"

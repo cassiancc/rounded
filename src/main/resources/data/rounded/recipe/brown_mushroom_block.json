@@ -3,9 +3,7 @@
   "category": "building",
   "group": "rounded:mushroom_block",
   "key": {
-    "#": {
-      "item": "minecraft:brown_mushroom"
-    }
+    "#": "minecraft:brown_mushroom"
   },
   "pattern": [
     "##",
