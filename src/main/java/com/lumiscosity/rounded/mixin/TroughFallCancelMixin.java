@@ -20,9 +20,9 @@ public class TroughFallCancelMixin {
 
     @WrapOperation(
             method = "fall",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;onLandedUpon(Lnet/minecraft/world/World;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/Entity;F)V")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;onLandedUpon(Lnet/minecraft/world/World;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/Entity;D)V")
     )
-    private void troughFallCancel(Block block, World world, BlockState state, BlockPos pos, Entity entity, float fallDistance, Operation<Void> original) {
+    private void troughFallCancel(Block block, World world, BlockState state, BlockPos pos, Entity entity, double fallDistance, Operation<Void> original) {
         BlockPos calc = new BlockPos(pos.getX(), pos.getY() + 1, pos.getZ());
         if (world.getBlockState(calc).isOf(TROUGH)) {
             if (world.getBlockState(calc).get(LEVEL) > 0) {

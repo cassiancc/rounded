@@ -10,13 +10,12 @@ import net.minecraft.sound.BlockSoundGroup;
 import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
 public class ExtravaganzaCompat {
-    public static final Block TREATED_HEVEA_BRASILIENSIS_PLANKS = new Block(
+    public static final AbstractBlock.Settings TREATED_HEVEA_BRASILIENSIS_PLANKS =
             AbstractBlock.Settings.create().strength(2.0f).sounds(BlockSoundGroup.WOOD).burnable().instrument(NoteBlockInstrument.BASS)
-    );
-    public static final Item TREATED_HEVEA_BRASILIENSIS_PLANKS_ITEM = new BlockItem(TREATED_HEVEA_BRASILIENSIS_PLANKS, new Item.Settings());
+    ;
 
     public static void register() {
-        register_treated_plank("compat/treated_hevea_brasiliensis_planks", TREATED_HEVEA_BRASILIENSIS_PLANKS, TREATED_HEVEA_BRASILIENSIS_PLANKS_ITEM, "extravaganza", "hevea_brasiliensis");
+        register_treated_plank("compat/treated_hevea_brasiliensis_planks", TREATED_HEVEA_BRASILIENSIS_PLANKS, "extravaganza", "hevea_brasiliensis");
 
     }
 }

@@ -78,7 +78,7 @@ public class TroughBlock extends Block implements InventoryProvider {
             double g = random.nextGaussian() * 0.02;
             double h = random.nextGaussian() * 0.02;
             double j = random.nextGaussian() * 0.02;
-            world.addParticle(
+            world.addParticleClient(
                     ParticleTypes.COMPOSTER,
                     (double)pos.getX() + 0.13125F + 0.7375F * (double)random.nextFloat(),
                     (double)pos.getY() + d + (double)random.nextFloat() * (1.0 - d),
@@ -113,16 +113,16 @@ public class TroughBlock extends Block implements InventoryProvider {
     }
 
     @Override
-    protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
+    protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
         int i = state.get(LEVEL);
         if (stack.isIn(TagKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "trough_feed")))) {
-            if (i < 7 && !world.isClient) {
+            if (i < 7 && !world.isClient()) {
                 BlockState blockState = addToTrough(player, state, world, pos, stack);
                 player.incrementStat(Stats.USED.getOrCreateStat(stack.getItem()));
                 stack.decrementUnlessCreative(1, player);
             }
 
-            return ItemActionResult.success(world.isClient);
+            return ActionResult.SUCCESS_SERVER;
         } else {
             return super.onUseWithItem(stack, state, world, pos, player, hand, hit);
         }
@@ -179,7 +179,7 @@ public class TroughBlock extends Block implements InventoryProvider {
     }
 
     @Override
-    protected int getComparatorOutput(BlockState state, World world, BlockPos pos) {
+    protected int getComparatorOutput(BlockState state, World world, BlockPos pos, Direction direction) {
         return (Integer)state.get(LEVEL);
     }
 

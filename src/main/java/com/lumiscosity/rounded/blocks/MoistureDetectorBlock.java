@@ -88,7 +88,7 @@ public class MoistureDetectorBlock extends BlockWithEntity {
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
         if (player.canModifyBlocks()) {
-            if (world.isClient) {
+            if (world.isClient()) {
                 return ActionResult.SUCCESS;
             } else {
                 BlockState blockState = state.cycle(CHECK_LEVEL);
@@ -121,7 +121,7 @@ public class MoistureDetectorBlock extends BlockWithEntity {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-        return !world.isClient ? validateTicker(type, MOISTURE_DETECTOR_BE, MoistureDetectorBlock::tick) : null;
+        return !world.isClient() ? validateTicker(type, MOISTURE_DETECTOR_BE, MoistureDetectorBlock::tick) : null;
     }
 
     private static void tick(World world, BlockPos pos, BlockState state, MoistureDetectorBlockEntity blockEntity) {

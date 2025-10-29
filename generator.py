@@ -120,12 +120,8 @@ def add_treated_plank(m, n):
         "category": "building",
         "group": "rounded:treated_planks",
         "key": {
-            "#": {
-                "item": f"{m}:{p}"
-            },
-            "X": {
-                "item": "minecraft:honeycomb"
-            }
+            "#": f"{m}:{p}",
+            "X":  "minecraft:honeycomb"
         },
         "pattern": [
             "###",
@@ -257,11 +253,14 @@ def add_treated_plank(m, n):
     }
     save(JsonFile(file), f"src/client/resources/assets/rounded/models/block/compat/{m}/{t}.json")
 
-    # item model
+    # item state
     file = {
-        "parent": f"rounded:block/compat/{m}/{t}"
+      "model": {
+        "type": "minecraft:model",
+        "model": f"rounded:block/compat/{m}/{t}"
+      }
     }
-    save(JsonFile(file), f"src/client/resources/assets/rounded/models/item/compat/{m}/{t}.json")
+    save(JsonFile(file), f"src/client/resources/assets/rounded/items/compat/{m}/{t}.json")
 
     # language key
     # TODO: add automatic ripping for other languages, if they are present
@@ -292,19 +291,17 @@ def add_treated_plank_code(m, l):
 
         if m in naughty_mod_corner:
             file += f"""
-                public static final Block {t.upper()} = new Block(
+                public static final Block.Settings {t.upper()} =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
-                );
-                public static final Item {t.upper()}_ITEM = new BlockItem({t.upper()}, new Item.Settings());
-            
+                ;
+
             """
         else:
             file += f"""
-                public static final Block {t.upper()} = new Block(
+                public static final Block.Settings {t.upper()} =
                     Block.Settings.copy(Registries.BLOCK.get(Identifier.of("{m}", "{p}")))
-                );
-                public static final Item {t.upper()}_ITEM = new BlockItem({t.upper()}, new Item.Settings());
-            
+                ;
+
             """
 
     file += "   public static void register() {"
@@ -312,7 +309,7 @@ def add_treated_plank_code(m, l):
     for i in l:
         t = f"treated_{i}_planks"
 
-        file += f'        register_treated_plank("compat/{m}/{t}", {t.upper()}, {t.upper()}_ITEM, "{m}", "{i}");\n'
+        file += f'        register_treated_plank("compat/{m}/{t}", {t.upper()}, "{m}", "{i}");\n'
 
     file += """
         }

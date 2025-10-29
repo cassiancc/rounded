@@ -6,10 +6,10 @@ import net.minecraft.village.TradeOffers;
 
 public class RegisterTrades {
     public static void initTrades() {
-        TradeOfferHelper.registerWanderingTraderOffers(1,
+        TradeOfferHelper.registerWanderingTraderOffers(
                 factories -> {
-                    new TradeOffers.SellItemFactory(RegisterBlocks.LUSTERSHROON_PLANT_ITEM, 1, 1, 12, 1);
-                    new TradeOffers.SellItemFactory(RegisterBlocks.BLADDERWRACK_ITEM, 1, 6, 12, 1);
+                    new TradeOffers.SellItemFactory(RegisterBlocks.LUSTERSHROOM_PLANT, 1, 1, 12, 1);
+                    new TradeOffers.SellItemFactory(RegisterBlocks.BLADDERWRACK, 1, 6, 12, 1);
                 });
     }
 }
