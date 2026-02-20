@@ -1,21 +1,21 @@
 package com.lumiscosity.rounded.worldgen;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.MushroomBlock;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.WorldAccess;
-import net.minecraft.world.gen.feature.HugeMushroomFeature;
-import net.minecraft.world.gen.feature.HugeMushroomFeatureConfig;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.HugeMushroomBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.AbstractHugeMushroomFeature;
+import net.minecraft.world.level.levelgen.feature.configurations.HugeMushroomFeatureConfiguration;
 
-public class HugeLustershroomFeature extends HugeMushroomFeature {
-    public HugeLustershroomFeature(Codec<HugeMushroomFeatureConfig> codec) {
+public class HugeLustershroomFeature extends AbstractHugeMushroomFeature {
+    public HugeLustershroomFeature(Codec<HugeMushroomFeatureConfiguration> codec) {
         super(codec);
     }
 
     @Override
-    protected void generateCap(WorldAccess world, Random random, BlockPos start, int y, BlockPos.Mutable mutable, HugeMushroomFeatureConfig config) {
+    protected void makeCap(LevelAccessor world, RandomSource random, BlockPos start, int y, BlockPos.MutableBlockPos mutable, HugeMushroomFeatureConfiguration config) {
         boolean e = false;
         for (int i = y - 3; i <= y; i++) {
             int j = i < y ? config.foliageRadius : config.foliageRadius - 1;
@@ -23,20 +23,20 @@ public class HugeLustershroomFeature extends HugeMushroomFeature {
             if (i == y - 3) {
                 for (int l = -j; l <= j; l += 4) {
                     for (int m = -j; m <= j; m += 4) {
-                        mutable.set(start, l, i, m);
-                        BlockState blockState = config.capProvider.get(random, start);
-                        if (blockState.contains(MushroomBlock.WEST)
-                                && blockState.contains(MushroomBlock.EAST)
-                                && blockState.contains(MushroomBlock.NORTH)
-                                && blockState.contains(MushroomBlock.SOUTH)
-                                && blockState.contains(MushroomBlock.UP)) {
-                            blockState = blockState.with(MushroomBlock.UP, true)
-                                    .with(MushroomBlock.WEST, false)
-                                    .with(MushroomBlock.EAST, false)
-                                    .with(MushroomBlock.NORTH, false)
-                                    .with(MushroomBlock.SOUTH, false);
+                        mutable.setWithOffset(start, l, i, m);
+                        BlockState blockState = config.capProvider.getState(random, start);
+                        if (blockState.hasProperty(HugeMushroomBlock.WEST)
+                                && blockState.hasProperty(HugeMushroomBlock.EAST)
+                                && blockState.hasProperty(HugeMushroomBlock.NORTH)
+                                && blockState.hasProperty(HugeMushroomBlock.SOUTH)
+                                && blockState.hasProperty(HugeMushroomBlock.UP)) {
+                            blockState = blockState.setValue(HugeMushroomBlock.UP, true)
+                                    .setValue(HugeMushroomBlock.WEST, false)
+                                    .setValue(HugeMushroomBlock.EAST, false)
+                                    .setValue(HugeMushroomBlock.NORTH, false)
+                                    .setValue(HugeMushroomBlock.SOUTH, false);
                         }
-                        this.setBlockState(world, mutable, blockState);
+                        this.setBlock(world, mutable, blockState);
                     }
                 }
                 j += 1;
@@ -52,22 +52,22 @@ public class HugeLustershroomFeature extends HugeMushroomFeature {
                     boolean bl5 = bl || bl2;
                     boolean bl6 = bl3 || bl4;
                     if (i >= y || bl5 != bl6) {
-                        mutable.set(start, l, i, m);
-                        if (!world.getBlockState(mutable).isOpaqueFullCube()) {
-                            BlockState blockState = config.capProvider.get(random, start);
-                            if (blockState.contains(MushroomBlock.WEST)
-                                    && blockState.contains(MushroomBlock.EAST)
-                                    && blockState.contains(MushroomBlock.NORTH)
-                                    && blockState.contains(MushroomBlock.SOUTH)
-                                    && blockState.contains(MushroomBlock.UP)) {
-                                blockState = blockState.with(MushroomBlock.UP, i >= y - 1 || e)
-                                        .with(MushroomBlock.WEST, l < -k)
-                                        .with(MushroomBlock.EAST, l > k)
-                                        .with(MushroomBlock.NORTH, m < -k)
-                                        .with(MushroomBlock.SOUTH, m > k);
+                        mutable.setWithOffset(start, l, i, m);
+                        if (!world.getBlockState(mutable).isSolidRender()) {
+                            BlockState blockState = config.capProvider.getState(random, start);
+                            if (blockState.hasProperty(HugeMushroomBlock.WEST)
+                                    && blockState.hasProperty(HugeMushroomBlock.EAST)
+                                    && blockState.hasProperty(HugeMushroomBlock.NORTH)
+                                    && blockState.hasProperty(HugeMushroomBlock.SOUTH)
+                                    && blockState.hasProperty(HugeMushroomBlock.UP)) {
+                                blockState = blockState.setValue(HugeMushroomBlock.UP, i >= y - 1 || e)
+                                        .setValue(HugeMushroomBlock.WEST, l < -k)
+                                        .setValue(HugeMushroomBlock.EAST, l > k)
+                                        .setValue(HugeMushroomBlock.NORTH, m < -k)
+                                        .setValue(HugeMushroomBlock.SOUTH, m > k);
                             }
 
-                            this.setBlockState(world, mutable, blockState);
+                            this.setBlock(world, mutable, blockState);
                         }
                     }
                 }
@@ -76,7 +76,7 @@ public class HugeLustershroomFeature extends HugeMushroomFeature {
     }
 
     @Override
-    protected int getCapSize(int i, int j, int capSize, int y) {
+    protected int getTreeRadiusForHeight(int i, int j, int capSize, int y) {
         int k = 0;
         if (y < j && y >= j - 3) {
             k = capSize;

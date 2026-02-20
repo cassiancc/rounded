@@ -1,77 +1,75 @@
 package com.lumiscosity.rounded.compat;
 
-            import net.minecraft.block.AbstractBlock;
-            import net.minecraft.block.Block;
-            import net.minecraft.item.BlockItem;
-            import net.minecraft.item.Item;
-            import net.minecraft.registry.Registries;
-            import net.minecraft.util.Identifier;
-
             import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
-            public class BiomesoplentyCompat {
-                public static final Block.Settings TREATED_DEAD_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "dead_planks")))
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+            import net.minecraft.world.level.block.state.BlockBehaviour;
+
+public class BiomesoplentyCompat {
+                public static final BlockBehaviour.Properties TREATED_DEAD_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "dead_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_EMPYREAL_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "empyreal_planks")))
+                public static final BlockBehaviour.Properties TREATED_EMPYREAL_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "empyreal_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_FIR_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "fir_planks")))
+                public static final BlockBehaviour.Properties TREATED_FIR_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "fir_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_HELLBARK_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "hellbark_planks")))
+                public static final BlockBehaviour.Properties TREATED_HELLBARK_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "hellbark_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_JACARANDA_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "jacaranda_planks")))
+                public static final BlockBehaviour.Properties TREATED_JACARANDA_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "jacaranda_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_MAGIC_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "magic_planks")))
+                public static final BlockBehaviour.Properties TREATED_MAGIC_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "magic_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_MAHOGANY_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "mahogany_planks")))
+                public static final BlockBehaviour.Properties TREATED_MAHOGANY_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "mahogany_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_MAPLE_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "maple_planks")))
+                public static final BlockBehaviour.Properties TREATED_MAPLE_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "maple_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_PALM_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "palm_planks")))
+                public static final BlockBehaviour.Properties TREATED_PALM_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "palm_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_PINE_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "pine_planks")))
+                public static final BlockBehaviour.Properties TREATED_PINE_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "pine_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_REDWOOD_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "redwood_planks")))
+                public static final BlockBehaviour.Properties TREATED_REDWOOD_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "redwood_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_UMBRAN_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "umbran_planks")))
+                public static final BlockBehaviour.Properties TREATED_UMBRAN_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "umbran_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_WILLOW_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("biomesoplenty", "willow_planks")))
+                public static final BlockBehaviour.Properties TREATED_WILLOW_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("biomesoplenty", "willow_planks")))
                 ;
 
                public static void register() {        register_treated_plank("compat/biomesoplenty/treated_dead_planks", TREATED_DEAD_PLANKS, "biomesoplenty", "dead");

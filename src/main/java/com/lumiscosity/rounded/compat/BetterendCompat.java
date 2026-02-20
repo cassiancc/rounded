@@ -1,62 +1,60 @@
 package com.lumiscosity.rounded.compat;
 
-            import net.minecraft.block.AbstractBlock;
-            import net.minecraft.block.Block;
-            import net.minecraft.item.BlockItem;
-            import net.minecraft.item.Item;
-            import net.minecraft.registry.Registries;
-            import net.minecraft.util.Identifier;
-
             import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
-            public class BetterendCompat {
-                public static final Block.Settings TREATED_DRAGON_TREE_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "dragon_tree_planks")))
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+            import net.minecraft.world.level.block.state.BlockBehaviour;
+
+public class BetterendCompat {
+                public static final BlockBehaviour.Properties TREATED_DRAGON_TREE_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betterend", "dragon_tree_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_END_LOTUS_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "end_lotus_planks")))
+                public static final BlockBehaviour.Properties TREATED_END_LOTUS_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betterend", "end_lotus_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_HELIX_TREE_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "helix_tree_planks")))
+                public static final BlockBehaviour.Properties TREATED_HELIX_TREE_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betterend", "helix_tree_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_JELLYSHROOM_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "jellyshroom_planks")))
+                public static final BlockBehaviour.Properties TREATED_JELLYSHROOM_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betterend", "jellyshroom_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_LACUGROVE_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "lacugrove_planks")))
+                public static final BlockBehaviour.Properties TREATED_LACUGROVE_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betterend", "lacugrove_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_LUCERNIA_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "lucernia_planks")))
+                public static final BlockBehaviour.Properties TREATED_LUCERNIA_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betterend", "lucernia_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_MOSSY_GLOWSHROOM_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "mossy_glowshroom_planks")))
+                public static final BlockBehaviour.Properties TREATED_MOSSY_GLOWSHROOM_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betterend", "mossy_glowshroom_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_PYTHADENDRON_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "pythadendron_planks")))
+                public static final BlockBehaviour.Properties TREATED_PYTHADENDRON_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betterend", "pythadendron_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_TENANEA_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "tenanea_planks")))
+                public static final BlockBehaviour.Properties TREATED_TENANEA_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betterend", "tenanea_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_UMBRELLA_TREE_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betterend", "umbrella_tree_planks")))
+                public static final BlockBehaviour.Properties TREATED_UMBRELLA_TREE_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betterend", "umbrella_tree_planks")))
                 ;
 
                public static void register() {        register_treated_plank("compat/betterend/treated_dragon_tree_planks", TREATED_DRAGON_TREE_PLANKS, "betterend", "dragon_tree");

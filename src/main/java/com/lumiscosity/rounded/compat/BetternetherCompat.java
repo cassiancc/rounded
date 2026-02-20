@@ -1,57 +1,55 @@
 package com.lumiscosity.rounded.compat;
 
-            import net.minecraft.block.AbstractBlock;
-            import net.minecraft.block.Block;
-            import net.minecraft.item.BlockItem;
-            import net.minecraft.item.Item;
-            import net.minecraft.registry.Registries;
-            import net.minecraft.util.Identifier;
-
             import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
-            public class BetternetherCompat {
-                public static final Block.Settings TREATED_ANCHOR_TREE_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betternether", "anchor_tree_planks")))
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+            import net.minecraft.world.level.block.state.BlockBehaviour;
+
+public class BetternetherCompat {
+                public static final BlockBehaviour.Properties TREATED_ANCHOR_TREE_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betternether", "anchor_tree_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_MUSHROOM_FIR_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betternether", "mushroom_fir_planks")))
+                public static final BlockBehaviour.Properties TREATED_MUSHROOM_FIR_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betternether", "mushroom_fir_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_NETHER_MUSHROOM_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betternether", "nether_mushroom_planks")))
+                public static final BlockBehaviour.Properties TREATED_NETHER_MUSHROOM_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betternether", "nether_mushroom_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_NETHER_REED_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betternether", "nether_reed_planks")))
+                public static final BlockBehaviour.Properties TREATED_NETHER_REED_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betternether", "nether_reed_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_NETHER_SAKURA_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betternether", "nether_sakura_planks")))
+                public static final BlockBehaviour.Properties TREATED_NETHER_SAKURA_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betternether", "nether_sakura_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_RUBEUS_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betternether", "rubeus_planks")))
+                public static final BlockBehaviour.Properties TREATED_RUBEUS_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betternether", "rubeus_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_STALAGNATE_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betternether", "stalagnate_planks")))
+                public static final BlockBehaviour.Properties TREATED_STALAGNATE_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betternether", "stalagnate_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_WART_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betternether", "wart_planks")))
+                public static final BlockBehaviour.Properties TREATED_WART_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betternether", "wart_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_WILLOW_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("betternether", "willow_planks")))
+                public static final BlockBehaviour.Properties TREATED_WILLOW_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("betternether", "willow_planks")))
                 ;
 
                public static void register() {        register_treated_plank("compat/betternether/treated_anchor_tree_planks", TREATED_ANCHOR_TREE_PLANKS, "betternether", "anchor_tree");

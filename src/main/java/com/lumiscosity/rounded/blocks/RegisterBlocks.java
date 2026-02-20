@@ -3,20 +3,29 @@ package com.lumiscosity.rounded.blocks;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry;
-import net.minecraft.block.*;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.block.enums.NoteBlockInstrument;
-import net.minecraft.block.piston.PistonBehavior;
-import net.minecraft.entity.ai.pathing.PathNodeType;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.BaseCoralFanBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CoralBlock;
+import net.minecraft.world.level.block.CoralFanBlock;
+import net.minecraft.world.level.block.HugeMushroomBlock;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.pathfinder.PathType;
 
 import static com.lumiscosity.rounded.Rounded.MOD_ID;
 
@@ -24,167 +33,167 @@ public class RegisterBlocks {
 
     // Vanilla treated planks
     public static final Block TREATED_OAK_PLANKS = new TreatedPlank(
-                    AbstractBlock.Settings.create().registryKey(key("treated_oak_planks")).mapColor(MapColor.OAK_TAN).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sounds(BlockSoundGroup.WOOD).burnable()
+                    BlockBehaviour.Properties.of().setId(key("treated_oak_planks")).mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
             );
     public static final Block TREATED_SPRUCE_PLANKS = new TreatedPlank(
-                    AbstractBlock.Settings.create()
-                            .registryKey(key("treated_spruce_planks"))
-                            .mapColor(MapColor.SPRUCE_BROWN)
+                    BlockBehaviour.Properties.of()
+                            .setId(key("treated_spruce_planks"))
+                            .mapColor(MapColor.PODZOL)
                             .instrument(NoteBlockInstrument.BELL)
                             .strength(2.0F, 3.0F)
-                            .sounds(BlockSoundGroup.WOOD)
-                            .burnable()
+                            .sound(SoundType.WOOD)
+                            .ignitedByLava()
             );
     public static final Block TREATED_BIRCH_PLANKS = new TreatedPlank(
-                    AbstractBlock.Settings.create()
-                            .registryKey(key("treated_birch_planks"))
-                            .mapColor(MapColor.PALE_YELLOW)
+                    BlockBehaviour.Properties.of()
+                            .setId(key("treated_birch_planks"))
+                            .mapColor(MapColor.SAND)
                             .instrument(NoteBlockInstrument.BASS)
                             .strength(2.0F, 3.0F)
-                            .sounds(BlockSoundGroup.WOOD)
-                            .burnable()
+                            .sound(SoundType.WOOD)
+                            .ignitedByLava()
             );
     public static final Block TREATED_JUNGLE_PLANKS = new TreatedPlank(
-                    AbstractBlock.Settings.create().registryKey(key("treated_jungle_planks"))
-                            .registryKey(key("treated_jungle_planks"))
-                            .mapColor(MapColor.DIRT_BROWN)
+                    BlockBehaviour.Properties.of().setId(key("treated_jungle_planks"))
+                            .setId(key("treated_jungle_planks"))
+                            .mapColor(MapColor.DIRT)
                             .instrument(NoteBlockInstrument.BASS)
                             .strength(2.0F, 3.0F)
-                            .sounds(BlockSoundGroup.WOOD)
-                            .burnable()
+                            .sound(SoundType.WOOD)
+                            .ignitedByLava()
             );
 
     public static final Block TREATED_ACACIA_PLANKS = new TreatedPlank(
-                    AbstractBlock.Settings.create().registryKey(key("treated_acacia_planks")).mapColor(MapColor.ORANGE).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sounds(BlockSoundGroup.WOOD).burnable()
+                    BlockBehaviour.Properties.of().setId(key("treated_acacia_planks")).mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
             );
     public static final Block TREATED_CHERRY_PLANKS = new TreatedPlank(
-                    AbstractBlock.Settings.create()
-                            .registryKey(key("treated_cherry_planks"))
+                    BlockBehaviour.Properties.of()
+                            .setId(key("treated_cherry_planks"))
                             .mapColor(MapColor.TERRACOTTA_WHITE)
                             .instrument(NoteBlockInstrument.BASS)
                             .strength(2.0F, 3.0F)
-                            .sounds(BlockSoundGroup.CHERRY_WOOD)
-                            .burnable()
+                            .sound(SoundType.CHERRY_WOOD)
+                            .ignitedByLava()
             );
     public static final Block TREATED_DARK_OAK_PLANKS = new TreatedPlank(
-                    AbstractBlock.Settings.create().registryKey(key("treated_dark_oak_planks")).mapColor(MapColor.BROWN).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sounds(BlockSoundGroup.WOOD).burnable()
+                    BlockBehaviour.Properties.of().setId(key("treated_dark_oak_planks")).mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
             );
     public static final Block TREATED_MANGROVE_PLANKS = new TreatedPlank(
-                    AbstractBlock.Settings.create().registryKey(key("treated_mangrove_planks")).mapColor(MapColor.RED).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sounds(BlockSoundGroup.WOOD).burnable()
+                    BlockBehaviour.Properties.of().setId(key("treated_mangrove_planks")).mapColor(MapColor.COLOR_RED).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
             );
     public static final Block TREATED_BAMBOO_PLANKS = new TreatedPlank(
-                    AbstractBlock.Settings.create()
-                            .registryKey(key("treated_bamboo_planks"))
-                            .mapColor(MapColor.YELLOW)
+                    BlockBehaviour.Properties.of()
+                            .setId(key("treated_bamboo_planks"))
+                            .mapColor(MapColor.COLOR_YELLOW)
                             .instrument(NoteBlockInstrument.BASS)
                             .strength(2.0F, 3.0F)
-                            .sounds(BlockSoundGroup.BAMBOO_WOOD)
-                            .burnable()
+                            .sound(SoundType.BAMBOO_WOOD)
+                            .ignitedByLava()
             );
     public static final Block TREATED_CRIMSON_PLANKS = new Block(
-                    AbstractBlock.Settings.create().registryKey(key("treated_crimson_planks")).mapColor(MapColor.DULL_PINK).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sounds(BlockSoundGroup.NETHER_WOOD)
+                    BlockBehaviour.Properties.of().setId(key("treated_crimson_planks")).mapColor(MapColor.CRIMSON_STEM).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.NETHER_WOOD)
             );
     public static final Block TREATED_WARPED_PLANKS = new Block(
-                    AbstractBlock.Settings.create().registryKey(key("treated_warped_planks")).mapColor(MapColor.DARK_AQUA).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sounds(BlockSoundGroup.NETHER_WOOD)
+                    BlockBehaviour.Properties.of().setId(key("treated_warped_planks")).mapColor(MapColor.WARPED_STEM).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.NETHER_WOOD)
             );
     public static final Block TREATED_PALE_OAK_PLANKS = new TreatedPlank(
-            AbstractBlock.Settings.create().registryKey(key("treated_pale_oak_planks")).mapColor(MapColor.WHITE).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sounds(BlockSoundGroup.WOOD).burnable()
+            BlockBehaviour.Properties.of().setId(key("treated_pale_oak_planks")).mapColor(MapColor.SNOW).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
     );
 
     // Lustershroom and related blocks
     public static final Block LUSTERSHROOM_PLANT = new LustershroomPlant(
-            RegistryKey.of(RegistryKeys.CONFIGURED_FEATURE, Identifier.of(MOD_ID, "huge_lustershroom")),
-            AbstractBlock.Settings.create()
-                    .registryKey(key("lustershroom_plant"))
-                    .mapColor(MapColor.CYAN)
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(MOD_ID, "huge_lustershroom")),
+            BlockBehaviour.Properties.of()
+                    .setId(key("lustershroom_plant"))
+                    .mapColor(MapColor.COLOR_CYAN)
                     .noCollision()
-                    .ticksRandomly()
-                    .breakInstantly()
-                    .sounds(BlockSoundGroup.GRASS)
-                    .luminance(state -> 3)
-                    .postProcess(Blocks::always)
-                    .pistonBehavior(PistonBehavior.DESTROY)
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .lightLevel(state -> 3)
+                    .hasPostProcess(Blocks::always)
+                    .pushReaction(PushReaction.DESTROY)
     );
-    public static final Block LUSTERSHROOM_BLOCK = new MushroomBlock(
-            AbstractBlock.Settings.create()
-                    .registryKey(key("lustershroom_block"))
-                    .mapColor(MapColor.CYAN)
-                    .luminance(state -> 7)
-                    .sounds(BlockSoundGroup.WOOD)
+    public static final Block LUSTERSHROOM_BLOCK = new HugeMushroomBlock(
+            BlockBehaviour.Properties.of()
+                    .setId(key("lustershroom_block"))
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .lightLevel(state -> 7)
+                    .sound(SoundType.WOOD)
     );
     public static final Block LUSTER_CLUSTER = new Block(
-            AbstractBlock.Settings.create().registryKey(key("luster_cluster")).luminance(state -> 7).mapColor(MapColor.CYAN).instrument(NoteBlockInstrument.CHIME).strength(1.5F).sounds(BlockSoundGroup.DRIPSTONE_BLOCK)
+            BlockBehaviour.Properties.of().setId(key("luster_cluster")).lightLevel(state -> 7).mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.CHIME).strength(1.5F).sound(SoundType.DRIPSTONE_BLOCK)
     );
 
     // Trough
     public static final Block TROUGH = new TroughBlock(
-            AbstractBlock.Settings.create().registryKey(key("trough")).mapColor(MapColor.OAK_TAN).instrument(NoteBlockInstrument.BASS).strength(0.6F).sounds(BlockSoundGroup.WOOD).burnable().ticksRandomly()
+            BlockBehaviour.Properties.of().setId(key("trough")).mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(0.6F).sound(SoundType.WOOD).ignitedByLava().randomTicks()
     );
 
     // Smooth Prismarine
     public static final Block SMOOTH_PRISMARINE = new Block(
-            AbstractBlock.Settings.create().registryKey(key("smooth_prismarine")).mapColor(MapColor.DIAMOND_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresTool().strength(1.5F, 6.0F)
+            BlockBehaviour.Properties.of().setId(key("smooth_prismarine")).mapColor(MapColor.DIAMOND).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)
     );
     public static final Block SMOOTH_PRISMARINE_SLAB = new SlabBlock(
-            AbstractBlock.Settings.create().registryKey(key("smooth_prismarine_slab")).mapColor(MapColor.DIAMOND_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresTool().strength(1.5F, 6.0F)
+            BlockBehaviour.Properties.of().setId(key("smooth_prismarine_slab")).mapColor(MapColor.DIAMOND).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)
     );
 
     // Chiseled Prismarine Bricks
     public static final Block CHISELED_PRISMARINE_BRICKS = new Block(
-            AbstractBlock.Settings.create().registryKey(key("chiseled_prismarine_bricks")).mapColor(MapColor.DIAMOND_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresTool().strength(1.5F, 6.0F)
+            BlockBehaviour.Properties.of().setId(key("chiseled_prismarine_bricks")).mapColor(MapColor.DIAMOND).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)
     );
 
     // Prismarine Lantern
     public static final Block PRISMARINE_LANTERN = new LanternBlock(
-                    AbstractBlock.Settings.create()
-                            .registryKey(key("prismarine_lantern"))
-                            .mapColor(MapColor.IRON_GRAY)
-                            .solid()
-                            .requiresTool()
+                    BlockBehaviour.Properties.of()
+                            .setId(key("prismarine_lantern"))
+                            .mapColor(MapColor.METAL)
+                            .forceSolidOn()
+                            .requiresCorrectToolForDrops()
                             .strength(3.5F)
-                            .sounds(BlockSoundGroup.LANTERN)
-                            .luminance(state -> 15)
-                            .nonOpaque()
-                            .pistonBehavior(PistonBehavior.DESTROY)
+                            .sound(SoundType.LANTERN)
+                            .lightLevel(state -> 15)
+                            .noOcclusion()
+                            .pushReaction(PushReaction.DESTROY)
     );
 
     // Bladderwrack and related blocks
-    public static final Block DEAD_BLADDERWRACK = new DeadCoralFanBlock(
-                    AbstractBlock.Settings.create().registryKey(key("dead_bladderwrack")).mapColor(MapColor.TERRACOTTA_BROWN).solid().instrument(NoteBlockInstrument.BASEDRUM).requiresTool().noCollision().breakInstantly()
+    public static final Block DEAD_BLADDERWRACK = new BaseCoralFanBlock(
+                    BlockBehaviour.Properties.of().setId(key("dead_bladderwrack")).mapColor(MapColor.TERRACOTTA_BROWN).forceSolidOn().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().noCollision().instabreak()
     );
     public static final Block BLADDERWRACK = new CoralFanBlock(
                     DEAD_BLADDERWRACK,
-                    AbstractBlock.Settings.create()
-                            .registryKey(key("bladderwrack"))
-                            .mapColor(MapColor.DIRT_BROWN)
+                    BlockBehaviour.Properties.of()
+                            .setId(key("bladderwrack"))
+                            .mapColor(MapColor.DIRT)
                             .noCollision()
-                            .breakInstantly()
-                            .sounds(BlockSoundGroup.WET_GRASS)
-                            .pistonBehavior(PistonBehavior.DESTROY)
+                            .instabreak()
+                            .sound(SoundType.WET_GRASS)
+                            .pushReaction(PushReaction.DESTROY)
     );
-    public static final Block DEAD_BLADDERWRACK_BLOCK = new Block(AbstractBlock.Settings.create()
-            .registryKey(key("dead_bladderwrack_block"))
-            .mapColor(MapColor.GRAY)
-            .solid()
+    public static final Block DEAD_BLADDERWRACK_BLOCK = new Block(BlockBehaviour.Properties.of()
+            .setId(key("dead_bladderwrack_block"))
+            .mapColor(MapColor.COLOR_GRAY)
+            .forceSolidOn()
             .instrument(NoteBlockInstrument.BASEDRUM)
-            .requiresTool()
+            .requiresCorrectToolForDrops()
             .strength(1.5F, 6.0F)
     );
-    public static final Block BLADDERWRACK_BLOCK = new CoralBlockBlock(DEAD_BLADDERWRACK_BLOCK, AbstractBlock.Settings.create()
-            .registryKey(key("bladderwrack_block"))
+    public static final Block BLADDERWRACK_BLOCK = new CoralBlock(DEAD_BLADDERWRACK_BLOCK, BlockBehaviour.Properties.of()
+            .setId(key("bladderwrack_block"))
             .mapColor(MapColor.TERRACOTTA_BROWN)
             .instrument(NoteBlockInstrument.BASEDRUM)
-            .requiresTool()
+            .requiresCorrectToolForDrops()
             .strength(1.5F, 6.0F)
-            .sounds(BlockSoundGroup.CORAL));
+            .sound(SoundType.CORAL_BLOCK));
 
     // Moisture Detector
     public static final Block MOISTURE_DETECTOR = new MoistureDetectorBlock(
-            AbstractBlock.Settings.create().registryKey(key("moisture_detector")).mapColor(MapColor.DIAMOND_BLUE).instrument(NoteBlockInstrument.BASEDRUM).strength(1.5F, 6.0F)
+            BlockBehaviour.Properties.of().setId(key("moisture_detector")).mapColor(MapColor.DIAMOND).instrument(NoteBlockInstrument.BASEDRUM).strength(1.5F, 6.0F)
     );
     public static final BlockEntityType<MoistureDetectorBlock.MoistureDetectorBlockEntity> MOISTURE_DETECTOR_BE = Registry.register(
-            Registries.BLOCK_ENTITY_TYPE,
-            Identifier.of(MOD_ID, "moisture_detector"),
+            BuiltInRegistries.BLOCK_ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath(MOD_ID, "moisture_detector"),
             FabricBlockEntityTypeBuilder.create(MoistureDetectorBlock.MoistureDetectorBlockEntity::new, MOISTURE_DETECTOR).build()
     );
 
@@ -205,103 +214,103 @@ public class RegisterBlocks {
         register_treated_plank("treated_pale_oak_planks", TREATED_PALE_OAK_PLANKS, "minecraft", "pale_oak");
 
         register_block("lustershroom", LUSTERSHROOM_PLANT);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "red_mushroom")), LUSTERSHROOM_PLANT);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "red_mushroom")), LUSTERSHROOM_PLANT);
         });
         register_block("lustershroom_block", LUSTERSHROOM_BLOCK);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "red_mushroom_block")), LUSTERSHROOM_BLOCK);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "red_mushroom_block")), LUSTERSHROOM_BLOCK);
         });
         register_block("luster_cluster", LUSTER_CLUSTER);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(content -> {
-            content.add(LUSTER_CLUSTER);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
+            content.accept(LUSTER_CLUSTER);
         });
 
         register_block("trough", TROUGH);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "composter")), TROUGH);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "composter")), TROUGH);
         });
 
         register_block("smooth_prismarine", SMOOTH_PRISMARINE);
         register_block("smooth_prismarine_slab", SMOOTH_PRISMARINE_SLAB);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "prismarine_slab")), SMOOTH_PRISMARINE);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "prismarine_slab")), SMOOTH_PRISMARINE);
         });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of(MOD_ID, "smooth_prismarine")), SMOOTH_PRISMARINE_SLAB);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "smooth_prismarine")), SMOOTH_PRISMARINE_SLAB);
         });
 
         register_block("chiseled_prismarine_bricks", CHISELED_PRISMARINE_BRICKS);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "prismarine_brick_slab")), CHISELED_PRISMARINE_BRICKS);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "prismarine_brick_slab")), CHISELED_PRISMARINE_BRICKS);
         });
 
         register_block("prismarine_lantern", PRISMARINE_LANTERN);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "soul_lantern")), PRISMARINE_LANTERN);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "soul_lantern")), PRISMARINE_LANTERN);
         });
 
         register_block("dead_bladderwrack", DEAD_BLADDERWRACK);
         register_block("bladderwrack", BLADDERWRACK);
         register_block("dead_bladderwrack_block", DEAD_BLADDERWRACK_BLOCK);
         register_block("bladderwrack_block", BLADDERWRACK_BLOCK);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "dead_horn_coral_fan")), DEAD_BLADDERWRACK);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "dead_horn_coral_fan")), DEAD_BLADDERWRACK);
         });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "horn_coral_fan")), BLADDERWRACK);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "horn_coral_fan")), BLADDERWRACK);
         });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "dead_horn_coral_block")), DEAD_BLADDERWRACK_BLOCK);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "dead_horn_coral_block")), DEAD_BLADDERWRACK_BLOCK);
         });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "horn_coral_block")), BLADDERWRACK_BLOCK);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "horn_coral_block")), BLADDERWRACK_BLOCK);
         });
 
         register_block("moisture_detector", MOISTURE_DETECTOR);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.REDSTONE).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of("minecraft", "daylight_detector")), MOISTURE_DETECTOR);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "daylight_detector")), MOISTURE_DETECTOR);
         });
     }
 
     public static void register_treated_plank(String name, Block block, String source_mod, String plank_type) {
         register_block(name, block);
-        LandPathNodeTypesRegistry.register(block, PathNodeType.DAMAGE_OTHER, PathNodeType.DAMAGE_OTHER);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of(source_mod, plank_type + "_planks")), block);
+        LandPathNodeTypesRegistry.register(block, PathType.DAMAGE_OTHER, PathType.DAMAGE_OTHER);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(source_mod, plank_type + "_planks")), block);
         });
     }
 
-    public static void register_treated_plank(String name, AbstractBlock.Settings blockSettings, String source_mod, String plank_type) {
-        var block = new TreatedPlank(blockSettings.registryKey(key(name)));
+    public static void register_treated_plank(String name, BlockBehaviour.Properties blockSettings, String source_mod, String plank_type) {
+        var block = new TreatedPlank(blockSettings.setId(key(name)));
         var item = new BlockItem(block, blockItemSettings(name));
         register_block(name, block, item);
-        LandPathNodeTypesRegistry.register(block, PathNodeType.DAMAGE_OTHER, PathNodeType.DAMAGE_OTHER);
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(Registries.BLOCK.get(Identifier.of(source_mod, plank_type + "_planks")), item);
+        LandPathNodeTypesRegistry.register(block, PathType.DAMAGE_OTHER, PathType.DAMAGE_OTHER);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(source_mod, plank_type + "_planks")), item);
         });
     }
 
     private static void register_block(String name, Block block, Item item) {
-        Registry.register(Registries.BLOCK, Identifier.of(MOD_ID, name), block);
-        Registry.register(Registries.ITEM, Identifier.of(MOD_ID, name), item);
+        Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name), block);
+        Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name), item);
     }
 
     private static void register_block(String name, Block block) {
         var item = new BlockItem(block, blockItemSettings(name));
-        Registry.register(Registries.BLOCK, Identifier.of(MOD_ID, name), block);
-        Registry.register(Registries.ITEM, Identifier.of(MOD_ID, name), item);
+        Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name), block);
+        Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name), item);
     }
 
-    private static RegistryKey<Block> key(String id) {
-        return RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(MOD_ID, id));
+    private static ResourceKey<Block> key(String id) {
+        return ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, id));
     }
 
-    private static Item.Settings settings(String id) {
-        return new Item.Settings().registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, id)));
+    private static Item.Properties settings(String id) {
+        return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, id)));
     }
 
-    private static Item.Settings blockItemSettings(String id) {
-        return settings(id).useBlockPrefixedTranslationKey();
+    private static Item.Properties blockItemSettings(String id) {
+        return settings(id).useBlockDescriptionPrefix();
     }
 }

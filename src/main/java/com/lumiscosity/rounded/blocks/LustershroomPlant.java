@@ -1,66 +1,66 @@
 package com.lumiscosity.rounded.blocks;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.MushroomPlantBlock;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.tag.BlockTags;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.WorldView;
-import net.minecraft.world.gen.feature.ConfiguredFeature;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.MushroomBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
-public class LustershroomPlant extends MushroomPlantBlock {
-    public LustershroomPlant(RegistryKey<ConfiguredFeature<?, ?>> featureKey, Settings settings) {
+public class LustershroomPlant extends MushroomBlock {
+    public LustershroomPlant(ResourceKey<ConfiguredFeature<?, ?>> featureKey, Properties settings) {
         super(featureKey, settings);
     }
 
     @Override
-    protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
-        return floor.isIn(TagKey.of(RegistryKeys.BLOCK, Identifier.of("minecraft", "dirt")));
+    protected boolean mayPlaceOn(BlockState floor, BlockGetter world, BlockPos pos) {
+        return floor.is(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("minecraft", "dirt")));
     }
 
     @Override
-    protected boolean canPlaceAt(BlockState state, WorldView world, BlockPos pos) {
-        BlockPos blockPos = pos.down();
+    protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
+        BlockPos blockPos = pos.below();
         BlockState blockState = world.getBlockState(blockPos);
-        return blockState.isIn(BlockTags.MUSHROOM_GROW_BLOCK) || this.canPlantOnTop(blockState, world, blockPos);
+        return blockState.is(BlockTags.MUSHROOM_GROW_BLOCK) || this.mayPlaceOn(blockState, world, blockPos);
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
+    protected void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         if (random.nextInt(30) == 0) {
             int i = 5;
             int j = 4;
 
-            for (BlockPos blockPos : BlockPos.iterate(pos.add(-4, -1, -4), pos.add(4, 1, 4))) {
-                if (world.getBlockState(blockPos).isOf(this)) {
+            for (BlockPos blockPos : BlockPos.betweenClosed(pos.offset(-4, -1, -4), pos.offset(4, 1, 4))) {
+                if (world.getBlockState(blockPos).is(this)) {
                     if (--i <= 0) {
                         return;
                     }
                 }
             }
 
-            BlockPos blockPos2 = pos.add(random.nextInt(3) - 1, random.nextInt(2) - random.nextInt(2), random.nextInt(3) - 1);
+            BlockPos blockPos2 = pos.offset(random.nextInt(3) - 1, random.nextInt(2) - random.nextInt(2), random.nextInt(3) - 1);
 
             for (int k = 0; k < 4; k++) {
-                if (world.isAir(blockPos2) && state.canPlaceAt(world, blockPos2)) {
+                if (world.isEmptyBlock(blockPos2) && state.canSurvive(world, blockPos2)) {
                     pos = blockPos2;
                 }
 
-                blockPos2 = pos.add(random.nextInt(3) - 1, random.nextInt(2) - random.nextInt(2), random.nextInt(3) - 1);
+                blockPos2 = pos.offset(random.nextInt(3) - 1, random.nextInt(2) - random.nextInt(2), random.nextInt(3) - 1);
             }
 
-            if (world.isAir(blockPos2)
-                    && state.canPlaceAt(world, blockPos2)
-                    && world.getBlockState(blockPos2).isIn(TagKey.of(RegistryKeys.BLOCK, Identifier.of("minecraft", "mushroom_grow_block")))
+            if (world.isEmptyBlock(blockPos2)
+                    && state.canSurvive(world, blockPos2)
+                    && world.getBlockState(blockPos2).is(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("minecraft", "mushroom_grow_block")))
             ) {
-                world.setBlockState(blockPos2, state, Block.NOTIFY_LISTENERS);
+                world.setBlock(blockPos2, state, Block.UPDATE_CLIENTS);
             }
         }
     }

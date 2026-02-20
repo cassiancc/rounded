@@ -1,21 +1,19 @@
 package com.lumiscosity.rounded.compat;
 
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.util.Identifier;
-
 import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+
 public class CharmCompat {
-    public static final AbstractBlock.Settings TREATED_EBONY_PLANKS =
-            Block.Settings.copy(Registries.BLOCK.get(Identifier.of("charm", "ebony_planks")))
+    public static final BlockBehaviour.Properties TREATED_EBONY_PLANKS =
+            BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("charm", "ebony_planks")))
     ;
 
-    public static final AbstractBlock.Settings TREATED_AZALEA_PLANKS =
-            Block.Settings.copy(Registries.BLOCK.get(Identifier.of("charm", "azalea_planks")))
+    public static final BlockBehaviour.Properties TREATED_AZALEA_PLANKS =
+            BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("charm", "azalea_planks")))
     ;
 
 

@@ -291,15 +291,15 @@ def add_treated_plank_code(m, l):
 
         if m in naughty_mod_corner:
             file += f"""
-                public static final Block.Settings {t.upper()} =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
+                public static final BlockBehaviour.Properties {t.upper()} =
+                    BlockBehaviour.Properties.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
                 ;
 
             """
         else:
             file += f"""
-                public static final Block.Settings {t.upper()} =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("{m}", "{p}")))
+                public static final BlockBehaviour.Properties {t.upper()} =
+                    BlockBehaviour.Properties.copy(Registries.BLOCK.get(Identifier.of("{m}", "{p}")))
                 ;
 
             """

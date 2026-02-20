@@ -1,17 +1,14 @@
 package com.lumiscosity.rounded.compat;
 
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.enums.NoteBlockInstrument;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.sound.BlockSoundGroup;
-
 import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+
 public class ExtravaganzaCompat {
-    public static final AbstractBlock.Settings TREATED_HEVEA_BRASILIENSIS_PLANKS =
-            AbstractBlock.Settings.create().strength(2.0f).sounds(BlockSoundGroup.WOOD).burnable().instrument(NoteBlockInstrument.BASS)
+    public static final BlockBehaviour.Properties TREATED_HEVEA_BRASILIENSIS_PLANKS =
+            BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).ignitedByLava().instrument(NoteBlockInstrument.BASS)
     ;
 
     public static void register() {

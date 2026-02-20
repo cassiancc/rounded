@@ -1,57 +1,55 @@
 package com.lumiscosity.rounded.compat;
 
-            import net.minecraft.block.AbstractBlock;
-            import net.minecraft.block.Block;
-            import net.minecraft.item.BlockItem;
-            import net.minecraft.item.Item;
-            import net.minecraft.registry.Registries;
-            import net.minecraft.util.Identifier;
-
             import static com.lumiscosity.rounded.blocks.RegisterBlocks.register_treated_plank;
 
-            public class TerrestriaCompat {
-                public static final Block.Settings TREATED_CYPRESS_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+            import net.minecraft.world.level.block.state.BlockBehaviour;
+
+public class TerrestriaCompat {
+                public static final BlockBehaviour.Properties TREATED_CYPRESS_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oak_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_HEMLOCK_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
+                public static final BlockBehaviour.Properties TREATED_HEMLOCK_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oak_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_JAPANESE_MAPLE_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
+                public static final BlockBehaviour.Properties TREATED_JAPANESE_MAPLE_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oak_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_RAINBOW_EUCALYPTUS_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
+                public static final BlockBehaviour.Properties TREATED_RAINBOW_EUCALYPTUS_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oak_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_REDWOOD_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
+                public static final BlockBehaviour.Properties TREATED_REDWOOD_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oak_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_RUBBER_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
+                public static final BlockBehaviour.Properties TREATED_RUBBER_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oak_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_SAKURA_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
+                public static final BlockBehaviour.Properties TREATED_SAKURA_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oak_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_WILLOW_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
+                public static final BlockBehaviour.Properties TREATED_WILLOW_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oak_planks")))
                 ;
 
             
-                public static final Block.Settings TREATED_YUCCA_PALM_PLANKS =
-                    Block.Settings.copy(Registries.BLOCK.get(Identifier.of("minecraft", "oak_planks")))
+                public static final BlockBehaviour.Properties TREATED_YUCCA_PALM_PLANKS =
+                    BlockBehaviour.Properties.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oak_planks")))
                 ;
 
                public static void register() {        register_treated_plank("compat/terrestria/treated_cypress_planks", TREATED_CYPRESS_PLANKS, "terrestria", "cypress");
