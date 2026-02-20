@@ -18,13 +18,13 @@ public class HugeLustershroomFeature extends AbstractHugeMushroomFeature {
     protected void makeCap(LevelAccessor world, RandomSource random, BlockPos start, int y, BlockPos.MutableBlockPos mutable, HugeMushroomFeatureConfiguration config) {
         boolean e = false;
         for (int i = y - 3; i <= y; i++) {
-            int j = i < y ? config.foliageRadius : config.foliageRadius - 1;
-            int k = config.foliageRadius - 2;
+            int j = i < y ? config.foliageRadius() : config.foliageRadius() - 1;
+            int k = config.foliageRadius() - 2;
             if (i == y - 3) {
                 for (int l = -j; l <= j; l += 4) {
                     for (int m = -j; m <= j; m += 4) {
                         mutable.setWithOffset(start, l, i, m);
-                        BlockState blockState = config.capProvider.getState(random, start);
+                        BlockState blockState = config.capProvider().getState(random, start);
                         if (blockState.hasProperty(HugeMushroomBlock.WEST)
                                 && blockState.hasProperty(HugeMushroomBlock.EAST)
                                 && blockState.hasProperty(HugeMushroomBlock.NORTH)
@@ -54,7 +54,7 @@ public class HugeLustershroomFeature extends AbstractHugeMushroomFeature {
                     if (i >= y || bl5 != bl6) {
                         mutable.setWithOffset(start, l, i, m);
                         if (!world.getBlockState(mutable).isSolidRender()) {
-                            BlockState blockState = config.capProvider.getState(random, start);
+                            BlockState blockState = config.capProvider().getState(random, start);
                             if (blockState.hasProperty(HugeMushroomBlock.WEST)
                                     && blockState.hasProperty(HugeMushroomBlock.EAST)
                                     && blockState.hasProperty(HugeMushroomBlock.NORTH)

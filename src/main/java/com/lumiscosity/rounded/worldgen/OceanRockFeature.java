@@ -27,7 +27,7 @@ public class OceanRockFeature extends Feature<SimpleBlockConfiguration> {
         for (SimpleBlockFeatureConfig = context.config(); origin.getY() > structureWorldAccess.getMinY() + 3; origin = origin.below()) {
             if (!structureWorldAccess.isEmptyBlock(origin.below())) {
                 BlockState blockState = structureWorldAccess.getBlockState(origin.below());
-                if (isDirt(blockState) || isStone(blockState) || blockState.is(BlockTags.BASE_STONE_NETHER)) {
+                if (blockState.is(BlockTags.SUBSTRATE_OVERWORLD) || blockState.is(BlockTags.BASE_STONE_OVERWORLD) || blockState.is(BlockTags.BASE_STONE_NETHER)) {
                     break;
                 }
             }

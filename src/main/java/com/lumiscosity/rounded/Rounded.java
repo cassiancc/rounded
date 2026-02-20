@@ -3,7 +3,6 @@ package com.lumiscosity.rounded;
 import com.lumiscosity.rounded.blocks.RegisterBlocks;
 import com.lumiscosity.rounded.compat.*;
 import com.lumiscosity.rounded.misc.RegisterSounds;
-import com.lumiscosity.rounded.misc.RegisterTrades;
 import com.lumiscosity.rounded.worldgen.RegisterFeatures;
 import net.fabricmc.api.ModInitializer;
 
@@ -20,7 +19,6 @@ public class Rounded implements ModInitializer {
 		RegisterFeatures.initFeatures();
 		RegisterBlocks.initBlocks();
 		RegisterSounds.initSounds();
-		RegisterTrades.initTrades();
 		RegisterMisc.initMisc();
 
 		if (FabricLoader.getInstance().isModLoaded("extravaganza")) {

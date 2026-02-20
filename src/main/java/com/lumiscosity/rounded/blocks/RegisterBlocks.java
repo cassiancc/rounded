@@ -1,8 +1,8 @@
 package com.lumiscosity.rounded.blocks;
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry;
+import net.fabricmc.fabric.api.registry.LandPathTypeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -214,70 +214,70 @@ public class RegisterBlocks {
         register_treated_plank("treated_pale_oak_planks", TREATED_PALE_OAK_PLANKS, "minecraft", "pale_oak");
 
         register_block("lustershroom", LUSTERSHROOM_PLANT);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "red_mushroom")), LUSTERSHROOM_PLANT);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "red_mushroom")), LUSTERSHROOM_PLANT);
         });
         register_block("lustershroom_block", LUSTERSHROOM_BLOCK);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "red_mushroom_block")), LUSTERSHROOM_BLOCK);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "red_mushroom_block")), LUSTERSHROOM_BLOCK);
         });
         register_block("luster_cluster", LUSTER_CLUSTER);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
             content.accept(LUSTER_CLUSTER);
         });
 
         register_block("trough", TROUGH);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "composter")), TROUGH);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "composter")), TROUGH);
         });
 
         register_block("smooth_prismarine", SMOOTH_PRISMARINE);
         register_block("smooth_prismarine_slab", SMOOTH_PRISMARINE_SLAB);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "prismarine_slab")), SMOOTH_PRISMARINE);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "prismarine_slab")), SMOOTH_PRISMARINE);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "smooth_prismarine")), SMOOTH_PRISMARINE_SLAB);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "smooth_prismarine")), SMOOTH_PRISMARINE_SLAB);
         });
 
         register_block("chiseled_prismarine_bricks", CHISELED_PRISMARINE_BRICKS);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "prismarine_brick_slab")), CHISELED_PRISMARINE_BRICKS);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "prismarine_brick_slab")), CHISELED_PRISMARINE_BRICKS);
         });
 
         register_block("prismarine_lantern", PRISMARINE_LANTERN);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "soul_lantern")), PRISMARINE_LANTERN);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "soul_lantern")), PRISMARINE_LANTERN);
         });
 
         register_block("dead_bladderwrack", DEAD_BLADDERWRACK);
         register_block("bladderwrack", BLADDERWRACK);
         register_block("dead_bladderwrack_block", DEAD_BLADDERWRACK_BLOCK);
         register_block("bladderwrack_block", BLADDERWRACK_BLOCK);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "dead_horn_coral_fan")), DEAD_BLADDERWRACK);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "dead_horn_coral_fan")), DEAD_BLADDERWRACK);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "horn_coral_fan")), BLADDERWRACK);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "horn_coral_fan")), BLADDERWRACK);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "dead_horn_coral_block")), DEAD_BLADDERWRACK_BLOCK);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "dead_horn_coral_block")), DEAD_BLADDERWRACK_BLOCK);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "horn_coral_block")), BLADDERWRACK_BLOCK);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "horn_coral_block")), BLADDERWRACK_BLOCK);
         });
 
         register_block("moisture_detector", MOISTURE_DETECTOR);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "daylight_detector")), MOISTURE_DETECTOR);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "daylight_detector")), MOISTURE_DETECTOR);
         });
     }
 
     public static void register_treated_plank(String name, Block block, String source_mod, String plank_type) {
         register_block(name, block);
-        LandPathNodeTypesRegistry.register(block, PathType.DAMAGE_OTHER, PathType.DAMAGE_OTHER);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(source_mod, plank_type + "_planks")), block);
+        LandPathTypeRegistry.register(block, PathType.DAMAGING, PathType.DAMAGING);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(source_mod, plank_type + "_planks")), block);
         });
     }
 
@@ -285,9 +285,9 @@ public class RegisterBlocks {
         var block = new TreatedPlank(blockSettings.setId(key(name)));
         var item = new BlockItem(block, blockItemSettings(name));
         register_block(name, block, item);
-        LandPathNodeTypesRegistry.register(block, PathType.DAMAGE_OTHER, PathType.DAMAGE_OTHER);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(source_mod, plank_type + "_planks")), item);
+        LandPathTypeRegistry.register(block, PathType.DAMAGING, PathType.DAMAGING);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.insertAfter(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(source_mod, plank_type + "_planks")), item);
         });
     }
 

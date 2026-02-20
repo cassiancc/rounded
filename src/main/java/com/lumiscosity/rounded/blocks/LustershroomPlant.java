@@ -29,7 +29,7 @@ public class LustershroomPlant extends MushroomBlock {
     protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
         BlockPos blockPos = pos.below();
         BlockState blockState = world.getBlockState(blockPos);
-        return blockState.is(BlockTags.MUSHROOM_GROW_BLOCK) || this.mayPlaceOn(blockState, world, blockPos);
+        return blockState.is(BlockTags.OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT) || this.mayPlaceOn(blockState, world, blockPos);
     }
 
     @Override
